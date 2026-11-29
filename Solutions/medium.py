@@ -1529,5 +1529,32 @@ class Solution:
                 if board[r][c] == "T":
                     board[r][c] = "O"
 
+    def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
+        visit = set()
+        preReqs = {i:[] for i in range(numCourses)} # Course: Pre Reqs
+
+        for course, preReq in prerequisites:
+            preReqs[course].append(preReq)
+
+        def dfs(course):
+            if course in visit:
+                return False 
+            if preReqs[course] == []:
+                return True 
+
+            visit.add(course)
+            for preReq in preReqs[course]:
+                if not dfs(preReq): return False
+
+            visit.remove(course)
+            preReqs[course] = []
+            
+            return True
+
+        for course in range(numCourses):
+            if not dfs(course): return False 
+
+        return True
+
 ans = Solution()
 print(ans.removeNthFromEnd([1,2,3,4], 2))
