@@ -1585,5 +1585,30 @@ class Solution:
 
         return res
 
+    def validTree(self, n: int, edges: list[list[int]]) -> bool:
+        if not n:
+            return True
+        
+        visit = set()
+        neighbours = { i:[] for i in range(n) }
+        for n1, n2 in edges:
+            neighbours[n1].append(n2)
+            neighbours[n2].append(n1)
+
+        def dfs(node, prev):
+            if node in visit:
+                return False
+
+            visit.add(node)
+            for neighbour in neighbours[node]:
+                if neighbour == prev:
+                    continue
+                if not dfs(neighbour, node):
+                    return False
+
+            return True 
+
+        return dfs(0, -1) and len(visit) == n 
+
 ans = Solution()
 print(ans.removeNthFromEnd([1,2,3,4], 2))
