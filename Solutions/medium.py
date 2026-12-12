@@ -160,6 +160,45 @@ class Twitter:
         if followeeId in self.users[followerId]: 
             self.users[followerId].remove(followeeId)
 
+class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.endOfWord = False
+
+class PrefixTree:
+    def __init__(self):
+        self.root = TrieNode()
+
+    def insert(self, word: str) -> None:
+        crr = self.root
+        for c in word:
+            if c not in crr.children:
+                crr.children[c] = TrieNode()
+
+            crr = crr.children[c]
+
+        crr.endOfWord = True
+
+    def search(self, word: str) -> bool:
+        crr = self.root
+        for c in word:
+            if c not in crr.children:
+                return False 
+            
+            crr = crr.children[c]
+
+        return crr.endOfWord
+
+    def startsWith(self, prefix: str) -> bool:
+        crr = self.root
+        for c in prefix:
+            if c not in crr.children:
+                return False 
+            
+            crr = crr.children[c]
+
+        return True 
+
 class Solution:
     def groupAnagrams_sorting(self, strs: list[str]) -> list[list[str]]:
         res = defaultdict(list)
