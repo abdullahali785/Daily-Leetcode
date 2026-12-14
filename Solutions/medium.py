@@ -199,6 +199,42 @@ class PrefixTree:
 
         return True 
 
+class WordDictionary:
+    def __init__(self):
+        self.root = TrieNode()
+
+    def addWord(self, word: str) -> None:
+        crr = self.root 
+        for c in word:
+            if c not in crr.children:
+                crr.children[c] = TrieNode()
+
+            crr = crr.children[c]
+
+        crr.endOfWord = True
+
+    def search(self, word: str) -> bool:
+
+        def dfs(j, root):
+            crr = root
+            
+            for i in range(j, len(word)):
+                c = word[i] 
+                if c == ".":
+                    for child in crr.children.values():
+                        if dfs(i + 1, child):
+                            return True
+                    return False
+
+                else:
+                    if c not in crr.children:
+                        return False
+                    crr = crr.children[c]
+
+            return crr.endOfWord
+
+        return dfs(0, self.root)
+
 class Solution:
     def groupAnagrams_sorting(self, strs: list[str]) -> list[list[str]]:
         res = defaultdict(list)
