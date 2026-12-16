@@ -61,6 +61,21 @@ class MedianFinder:
         else:
             return self.right[0]
 
+class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.word = False
+
+    def addWord(self, word):
+        crr = self
+        for c in word:
+            if c not in crr.children:
+                crr.children[c] = TrieNode()
+
+            crr = crr.children[c]
+
+        crr.word = True
+
 class Solution:
     def trap(self, height: list[int]) -> int:
         pre, suf, res = 0, 0, 0
@@ -467,6 +482,39 @@ class Codec:
 
             res += 1
         return 0
+
+    def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:
+            root = TrieNode()
+            for word in words:
+                root.addWord(word)
+    
+            rows, cols = len(board), len(board[0])
+            res, visit = set(), set()
+    
+            def dfs(r, c, node, word):
+                if (r >= rows or r < 0 or c >= cols or c < 0 or 
+                  board[r][c] not in node.children or (r, c) in visit):
+                    return  
+    
+                visit.add((r, c))
+                node = node.children[board[r][c]]
+                word += board[r][c]
+    
+                if node.word:
+                    res.add(word)
+    
+                dfs(r+1, c, node, word)
+                dfs(r-1, c, node, word)
+                dfs(r, c+1, node, word)
+                dfs(r, c-1, node, word)
+    
+                visit.remove((r, c))
+    
+            for r in range(rows):
+                for c in range(cols):
+                    dfs(r, c, root, "")
+    
+            return list(res)
 
 ans = Solution()
 print(ans.maxSlidingWindow([1,2,1,0,4,2,6], 3))
