@@ -1747,5 +1747,14 @@ class Solution:
             if not union(n1, n2):
                 return [n1, n2]
 
+    def maxSubArray(self, nums: list[int]) -> int:
+        crr, res = nums[0], nums[0]
+
+        for i in range(1, len(nums)):
+            crr = max(nums[i], crr + nums[i])
+            res = max(res, crr)
+
+        return res
+
 ans = Solution()
 print(ans.removeNthFromEnd([1,2,3,4], 2))
