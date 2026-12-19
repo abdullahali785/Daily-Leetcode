@@ -1756,5 +1756,14 @@ class Solution:
 
         return res
 
+    def canJump(self, nums: list[int]) -> bool:
+        goal = len(nums) - 1
+
+        for i in range(len(nums) - 1, -1, -1):
+            if i + nums[i] >= goal:
+                goal = i
+
+        return True if goal == 0 else False
+
 ans = Solution()
 print(ans.removeNthFromEnd([1,2,3,4], 2))
