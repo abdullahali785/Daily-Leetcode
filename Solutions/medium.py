@@ -1764,5 +1764,18 @@ class Solution:
 
         return True if goal == 0 else False
 
+    def jump(self, nums: list[int]) -> int:
+        l, r, res = 0, 0, 0
+
+        while r < len(nums) - 1:
+            farthest = 0
+            for i in range(l, r + 1):
+                farthest = max(farthest, i + nums[i])
+            l = r + 1
+            r = farthest
+            res += 1
+
+        return res
+
 ans = Solution()
 print(ans.removeNthFromEnd([1,2,3,4], 2))
