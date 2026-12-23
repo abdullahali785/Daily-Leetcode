@@ -1777,5 +1777,21 @@ class Solution:
 
         return res
 
+    def canCompleteCircuit(self, gas: list[int], cost: list[int]) -> int:
+        if sum(gas) < sum(cost):
+            return -1
+
+        total, res = 0, 0
+        diff = [0] * len(gas)
+
+        for i in range(len(gas)):
+            total += (gas[i] - cost[i])
+            
+            if total < 0:
+                total = 0
+                res = i + 1
+
+        return res 
+
 ans = Solution()
 print(ans.removeNthFromEnd([1,2,3,4], 2))
