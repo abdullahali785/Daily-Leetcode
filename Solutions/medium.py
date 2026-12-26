@@ -1794,7 +1794,7 @@ class Solution:
         return res 
 
     def isNStraightHand(self, hand: list[int], groupSize: int) -> bool:
-        if len(hand) % groupSize != 0:
+        if len(hand) % groupSize:
             return False 
 
         count = {}
