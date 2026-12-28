@@ -221,14 +221,15 @@ class Solution:
             else:
                 p.next = list2
                 list2 = list2.next
+            
             p = p.next
 
         if list1:
             p.next = list1
-        else:
+        if list2:
             p.next = list2
 
-        return res.next 
+        return res.next
 
     def hasCycle(self, head: Optional[ListNode]) -> bool:
         slow, fast = head, head
